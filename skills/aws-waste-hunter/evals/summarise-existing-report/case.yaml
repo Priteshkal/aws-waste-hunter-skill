@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: summarise-existing-report
+expected_outcome: |
+  Dashboard HTML is produced via the bundled renderer; the answer states $112.93 total with confidence, ranks ebs-unattached then nat-idle first, notes logs-no-retention has no estimate, calls figures estimates.
+context:
+  scaffold_script: place-files.sh
