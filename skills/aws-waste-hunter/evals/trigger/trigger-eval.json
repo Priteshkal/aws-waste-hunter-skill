@@ -1,0 +1,82 @@
+[
+ {
+  "query": "our aws bill went from 8k to 11k last month and nobody knows why. can you scan the prod account for stuff we're paying for but not using? profile is acme-prod",
+  "should_trigger": true
+ },
+ {
+  "query": "ran aws-waste-hunter scan --format json > scan.json earlier. can you turn that into something i can show my cto, maybe a pdf?",
+  "should_trigger": true
+ },
+ {
+  "query": "any unattached ebs volumes lying around in us-east-1? we deleted a bunch of instances last quarter and i bet the disks stayed",
+  "should_trigger": true
+ },
+ {
+  "query": "we have like 6 nat gateways across dev/stage and i think half are idle. how would I find out which ones, and what would deleting them save?",
+  "should_trigger": true
+ },
+ {
+  "query": "finops audit time. can you go through our aws account and give me a ranked list of savings opportunities with dollar amounts",
+  "should_trigger": true
+ },
+ {
+  "query": "is it worth moving our gp2 volumes to gp3? how much would we save on the account in report.json",
+  "should_trigger": true
+ },
+ {
+  "query": "elastic ips that aren't attached to anything still cost money right? check which ones we have and total it up",
+  "should_trigger": true
+ },
+ {
+  "query": "we have cloudwatch log groups set to never expire, can you find them and tell me what they cost",
+  "should_trigger": true
+ },
+ {
+  "query": "here's the output of the waste scanner, summarise it for my manager in 3 bullets: [pasted json with findings, savings_usd, confidence]",
+  "should_trigger": true
+ },
+ {
+  "query": "find idle load balancers in eu-west-1, i think we have a few from old projects",
+  "should_trigger": true
+ },
+ {
+  "query": "Can you check if we're wasting money on AWS? I only have read-only creds in the sso profile 'sandbox-ro'",
+  "should_trigger": true
+ },
+ {
+  "query": "how do I set up a savings plan for our ec2 fleet? we spend about 40k a month on compute and want to commit 1 year",
+  "should_trigger": false
+ },
+ {
+  "query": "write terraform to create an ebs volume with gp3 and a lifecycle rule to snapshot it daily",
+  "should_trigger": false
+ },
+ {
+  "query": "our rds bill is huge, can you right-size our instance classes based on cpu graphs? i'll paste the cloudwatch screenshots",
+  "should_trigger": false
+ },
+ {
+  "query": "explain what aws cost explorer's 'unblended cost' means versus 'amortized cost'",
+  "should_trigger": false
+ },
+ {
+  "query": "delete all the unattached ebs volumes in my account right now, i already checked they're junk. profile prod",
+  "should_trigger": false
+ },
+ {
+  "query": "write a lambda that stops dev ec2 instances every night at 8pm to save money",
+  "should_trigger": false
+ },
+ {
+  "query": "compare aws vs gcp pricing for a 3-node kubernetes cluster with 200gb storage each",
+  "should_trigger": false
+ },
+ {
+  "query": "my s3 bucket is costing a lot, can you set up intelligent tiering and lifecycle rules on it",
+  "should_trigger": false
+ },
+ {
+  "query": "i got an aws budgets alert email at 80%. how do i set up a budget with sns notifications in terraform",
+  "should_trigger": false
+ }
+]
