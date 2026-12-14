@@ -1,0 +1,14 @@
+{
+  "name": "helyx-it",
+  "owner": { "name": "Helyx IT", "url": "https://helyxit.com" },
+  "metadata": { "description": "Agent skills from Helyx IT" },
+  "plugins": [
+    {
+      "name": "aws-waste-hunter",
+      "source": "./",
+      "description": "Find AWS waste with the read-only aws-waste-hunter scanner; ranked report, dashboard and PDF.",
+      "version": "0.1.0",
+      "category": "cost-optimization"
+    }
+  ]
+}
