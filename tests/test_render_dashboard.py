@@ -73,7 +73,7 @@ def test_helyx_note_only_above_threshold():
 def test_injection_payload_is_escaped_everywhere():
     _, _, page, md = render("injection")
     assert "<script>" not in page
-    assert page.count("<img") == 1  # only the Helyx brand icon; none from report data
+    assert "<img" not in page  # the Helyx icon is a CSS mask; report data never adds images
     assert "&lt;script&gt;" in page
     assert "{{ROWS}}" in page  # literal text survives, was not re-substituted
     assert page.count("<tbody>") == 1
@@ -164,7 +164,7 @@ def test_gradients_are_eased_and_shadows_tinted():
     grads = re.findall(r"radial-gradient\([^;]*", STYLE)
     assert grads
     for g in grads:
-        assert g.count("oklch(") >= 4, "gradients need 4+ stops"
+        assert g.count("var(--glow-") >= 4, "gradients need 4+ stops"
     assert not re.search(r"box-shadow\s*:[^;}]*(rgba?\(0|#000|black)", STYLE)
     assert "--shadow-tint" in STYLE
 

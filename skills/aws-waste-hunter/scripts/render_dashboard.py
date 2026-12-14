@@ -111,28 +111,39 @@ def _kpi(value: Any, label: str, bad: bool = False) -> str:
     return f'<div class="card kpi{" bad" if bad else ""}"><b class="num">{e(value)}</b><span>{e(label)}</span></div>'
 
 
-def _hero(data: dict[str, Any], c: dict[str, Any]) -> str:
+def headline(data: dict[str, Any], c: dict[str, Any]) -> tuple[str, str]:
+    """Return (headline html, lede text). Every figure comes from compute(), never from the model."""
     n, errs, regions = len(c["findings"]), len(data["errors"]), len(data["regions"])
-    accounts = data["accounts"]
-    account = f"Account <b class=\"mono\">{e(accounts[0])}</b>" if len(accounts) == 1 else f"<b>{len(accounts)}</b> accounts"
+    plural = lambda k, word: f"{k} {word}{'s' if k != 1 else ''}"  # noqa: E731
     if n == 0:
-        title = "Scan incomplete" if errs else "No waste found"
-        lede = (f"{errs} check{'s' if errs != 1 else ''} could not run, so this is not a clean result."
-                if errs else f"The checks flagged nothing across {regions} region{'s' if regions != 1 else ''}. "
-                "They cover mechanical waste only, not architecture or commitments.")
-        head = f'<h1>{e(title)}</h1>'
-    else:
-        yearly = money(round(c["total"] * 12, 2))
-        head = f'<h1><mark class="num">{money(c["total"])}</mark><small>per month</small></h1>'
-        lede = (f"About {yearly} a year across {n} finding{'s' if n != 1 else ''}. "
-                "Estimated from list prices, not a quote.")
         if errs:
-            lede += f" {errs} check{'s' if errs != 1 else ''} did not run, so this may be understated."
-        if c["total"] == 0:
-            lede = f"{n} finding{'s' if n != 1 else ''} with no savings estimate. Review them by hand."
+            return ("Scan incomplete", f"{plural(errs, 'check')} could not run, so this is not a clean result.")
+        return ("No waste found", f"The checks flagged nothing across {plural(regions, 'region')}. "
+                "They cover mechanical waste only, not architecture or commitments.")
+    if c["total"] == 0:
+        return (f"{plural(n, 'finding')} to review by hand",
+                "None of them has a savings estimate, so no dollar figure is claimed.")
+    top = next(((k, v) for k, v in c["by_check"].items() if v["known"]), None)
+    lede = (f"That is about {money(round(c['total'] * 12, 2))} a year from {plural(n, 'finding')} across "
+            f"{plural(regions, 'region')}.")
+    if top and len(c["by_check"]) > 1:
+        lede += f" The biggest is {top[0]} at {money(top[1]['savings'])} a month."
+    lede += " Estimated from list prices, not a quote."
+    if errs:
+        lede += f" {plural(errs, 'check')} did not run, so this may be understated."
+    return (f'You could save <mark class="num">{money(c["total"])}</mark> a month', lede)
+
+
+def _hero(data: dict[str, Any], c: dict[str, Any]) -> str:
+    n, regions = len(c["findings"]), len(data["regions"])
+    accounts = data["accounts"]
+    account = (f'Account <b class="mono">{e(accounts[0])}</b>' if len(accounts) == 1
+               else f"<b>{len(accounts)}</b> accounts")
+    head, lede = headline(data, c)
+    head = head if "<mark" in head else e(head)
     meta = (f"<li>{account}</li><li><b>{regions}</b> region{'s' if regions != 1 else ''}</li>"
             f"<li><b>{n}</b> finding{'s' if n != 1 else ''}</li>")
-    return (f'<p class="eyebrow">Estimated monthly savings</p>{head}<p class="lede">{e(lede)}</p>'
+    return (f'<p class="eyebrow">AWS waste report</p><h1>{head}</h1><p class="lede">{e(lede)}</p>'
             f'<ul class="meta">{meta}</ul>')
 
 
@@ -177,7 +188,8 @@ def _rows(data: dict[str, Any], c: dict[str, Any]) -> str:
     return f'<table><thead><tr>{head}</tr></thead><tbody>{"".join(body)}</tbody></table>'
 
 
-def render_html(data: dict[str, Any], c: dict[str, Any], generated: str | None = None) -> str:
+def render_html(data: dict[str, Any], c: dict[str, Any], generated: str | None = None,
+                theme: str = "auto") -> str:
     template = TEMPLATE.read_text(encoding="utf-8")
     errs = data["errors"]
     kpis = "".join([
@@ -202,7 +214,7 @@ def render_html(data: dict[str, Any], c: dict[str, Any], generated: str | None =
             if c["show_note"] else "")
     pricing = ", ".join(f"{e(r)}: {e(s)}" for r, s in sorted(data["pricing_sources"].items()))
     now = datetime.now()
-    repl = {"ICON": icon_uri(), "HERO": _hero(data, c), "KPIS": kpis, "CHECKS": _checks(c),
+    repl = {"ICON": icon_uri(), "THEME": f' data-theme="{theme}"' if theme in ("light", "dark") else "", "HERO": _hero(data, c), "KPIS": kpis, "CHECKS": _checks(c),
             "ROWS": _rows(data, c), "ERRORS": errors_block, "WARN": warn, "NOTE": note,
             "PRICING": pricing or "n/a",
             "GENERATED": e(generated or f"{now.day} {now:%b %Y}")}
@@ -246,6 +258,7 @@ def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("report", type=Path)
     p.add_argument("--html", type=Path, default=Path("waste-report.html"))
+    p.add_argument("--theme", choices=["auto", "light", "dark"], default="auto")
     p.add_argument("--md", type=Path, help="also write the markdown summary to this file")
     args = p.parse_args(argv)
     try:
@@ -254,7 +267,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"error: {exc}", file=sys.stderr)
         return 2
     c = compute(data)
-    write_private(args.html, render_html(data, c))
+    write_private(args.html, render_html(data, c, theme=args.theme))
     md = render_md(data, c)
     if args.md:
         write_private(args.md, md)
