@@ -1,0 +1,171 @@
+{
+  "accounts": [
+    "123456789012"
+  ],
+  "regions": [
+    "us-east-1",
+    "eu-west-1"
+  ],
+  "pricing_sources": {
+    "us-east-1": "offline-us-east-1-list-price",
+    "eu-west-1": "offline-us-east-1-list-price"
+  },
+  "total_estimated_monthly_savings_usd": 289.67,
+  "findings": [
+    {
+      "check_id": "ebs-unattached",
+      "resource_id": "vol-385ef70bba0b59a1f",
+      "region": "us-east-1",
+      "reason": "1000 GiB gp3 volume is not attached",
+      "recommendation": "Snapshot if needed, then delete the volume.",
+      "monthly_cost_usd": 80.0,
+      "estimated_savings_usd": 80.0,
+      "confidence": "high",
+      "account_id": "123456789012"
+    },
+    {
+      "check_id": "ebs-unattached",
+      "resource_id": "vol-632948957eb2bb907",
+      "region": "us-east-1",
+      "reason": "500 GiB gp3 volume is not attached",
+      "recommendation": "Snapshot if needed, then delete the volume.",
+      "monthly_cost_usd": 40.0,
+      "estimated_savings_usd": 40.0,
+      "confidence": "high",
+      "account_id": "123456789012"
+    },
+    {
+      "check_id": "ebs-gp2-to-gp3",
+      "resource_id": "vol-384b8b4f46308f349",
+      "region": "us-east-1",
+      "reason": "2000 GiB gp2 volume could be gp3",
+      "recommendation": "Modify the volume type to gp3 (online, no downtime). Volumes over 1 TiB or needing >3,000 IOPS / 125 MiB/s baseline may need extra provisioned IOPS/throughput; review before migrating.",
+      "monthly_cost_usd": 200.0,
+      "estimated_savings_usd": 40.0,
+      "confidence": "medium",
+      "account_id": "123456789012"
+    },
+    {
+      "check_id": "nat-idle",
+      "resource_id": "nat-e7b17db25052bc37b",
+      "region": "us-east-1",
+      "reason": "NAT gateway moved 0 bytes in the last 7 days",
+      "recommendation": "Confirm nothing routes through it (check route tables), then delete it.",
+      "monthly_cost_usd": 32.85,
+      "estimated_savings_usd": 32.85,
+      "confidence": "medium",
+      "account_id": "123456789012"
+    },
+    {
+      "check_id": "nat-idle",
+      "resource_id": "nat-39e06b737cf57687b",
+      "region": "eu-west-1",
+      "reason": "NAT gateway moved 0 bytes in the last 7 days",
+      "recommendation": "Confirm nothing routes through it (check route tables), then delete it.",
+      "monthly_cost_usd": 32.85,
+      "estimated_savings_usd": 32.85,
+      "confidence": "medium",
+      "account_id": "123456789012"
+    },
+    {
+      "check_id": "ebs-unattached",
+      "resource_id": "vol-b641fd4f93aeb6719",
+      "region": "eu-west-1",
+      "reason": "200 GiB gp2 volume is not attached",
+      "recommendation": "Snapshot if needed, then delete the volume.",
+      "monthly_cost_usd": 20.0,
+      "estimated_savings_usd": 20.0,
+      "confidence": "high",
+      "account_id": "123456789012"
+    },
+    {
+      "check_id": "lb-idle",
+      "resource_id": "staging-api-alb",
+      "region": "us-east-1",
+      "reason": "application load balancer received no traffic in the last 7 days",
+      "recommendation": "Confirm it is not a standby or seasonal endpoint, then delete it.",
+      "monthly_cost_usd": 16.43,
+      "estimated_savings_usd": 16.43,
+      "confidence": "medium",
+      "account_id": "123456789012"
+    },
+    {
+      "check_id": "lb-idle",
+      "resource_id": "batch-ingest-nlb",
+      "region": "us-east-1",
+      "reason": "network load balancer received no traffic in the last 7 days",
+      "recommendation": "Confirm it is not a standby or seasonal endpoint, then delete it.",
+      "monthly_cost_usd": 16.43,
+      "estimated_savings_usd": 16.43,
+      "confidence": "medium",
+      "account_id": "123456789012"
+    },
+    {
+      "check_id": "eip-unassociated",
+      "resource_id": "eipalloc-2803b6feca1a77f6d",
+      "region": "us-east-1",
+      "reason": "Elastic IP is allocated but not associated",
+      "recommendation": "Release the address if it is no longer needed.",
+      "monthly_cost_usd": 3.65,
+      "estimated_savings_usd": 3.65,
+      "confidence": "high",
+      "account_id": "123456789012"
+    },
+    {
+      "check_id": "eip-unassociated",
+      "resource_id": "eipalloc-89f4e43395fc82471",
+      "region": "us-east-1",
+      "reason": "Elastic IP is allocated but not associated",
+      "recommendation": "Release the address if it is no longer needed.",
+      "monthly_cost_usd": 3.65,
+      "estimated_savings_usd": 3.65,
+      "confidence": "high",
+      "account_id": "123456789012"
+    },
+    {
+      "check_id": "eip-unassociated",
+      "resource_id": "eipalloc-9419de9c212af1e55",
+      "region": "eu-west-1",
+      "reason": "Elastic IP is allocated but not associated",
+      "recommendation": "Release the address if it is no longer needed.",
+      "monthly_cost_usd": 3.65,
+      "estimated_savings_usd": 3.65,
+      "confidence": "high",
+      "account_id": "123456789012"
+    },
+    {
+      "check_id": "ebs-gp2-to-gp3",
+      "resource_id": "vol-7c343d5c054be8725",
+      "region": "us-east-1",
+      "reason": "8 GiB gp2 volume could be gp3",
+      "recommendation": "Modify the volume type to gp3 (online, no downtime). Volumes over 1 TiB or needing >3,000 IOPS / 125 MiB/s baseline may need extra provisioned IOPS/throughput; review before migrating.",
+      "monthly_cost_usd": 0.8,
+      "estimated_savings_usd": 0.16,
+      "confidence": "medium",
+      "account_id": "123456789012"
+    },
+    {
+      "check_id": "logs-no-retention",
+      "resource_id": "/app/payments/prod",
+      "region": "us-east-1",
+      "reason": "Log group never expires (0.00 GiB stored)",
+      "recommendation": "Set a retention policy (for example 30-90 days) or export to S3. Savings depend on how much data is older than the new retention.",
+      "monthly_cost_usd": 0.0,
+      "estimated_savings_usd": null,
+      "confidence": "low",
+      "account_id": "123456789012"
+    },
+    {
+      "check_id": "logs-no-retention",
+      "resource_id": "/ecs/worker",
+      "region": "us-east-1",
+      "reason": "Log group never expires (0.00 GiB stored)",
+      "recommendation": "Set a retention policy (for example 30-90 days) or export to S3. Savings depend on how much data is older than the new retention.",
+      "monthly_cost_usd": 0.0,
+      "estimated_savings_usd": null,
+      "confidence": "low",
+      "account_id": "123456789012"
+    }
+  ],
+  "errors": []
+}
