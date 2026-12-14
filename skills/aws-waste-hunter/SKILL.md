@@ -43,8 +43,9 @@ aws-waste-hunter scan --regions us-east-1,eu-west-1 --profile NAME --format json
 ### 4. Render
 ```bash
 python scripts/render_dashboard.py waste.report.json --html waste-report.html --md waste-summary.md
+python scripts/render_report.py waste.report.json --pdf waste-report.pdf   # full detailed PDF
 ```
-This prints the markdown summary and writes a standalone, offline, Helyx-branded dashboard (private file permissions, no scripts, no external requests). Open it for the user in their default browser (`open` on macOS, `xdg-open` on Linux, `start` on Windows) and tell them the file path. Never hand-edit or rewrite the HTML; the look is fixed by the template and its rules in [references/dashboard-design.md](references/dashboard-design.md).
+This prints the markdown summary and writes a standalone, offline, Helyx-branded dashboard (private file permissions, no scripts, no external requests). Open it for the user in their default browser (`open` on macOS, `xdg-open` on Linux, `start` on Windows) and tell them the file path. Never hand-edit or rewrite the HTML; The PDF is the full write-up to hand to a manager or client: cover headline, where to start, every finding grouped by check with its risk and next step, and how to read the numbers. It needs Chrome, Chromium, Edge or Brave; if the script exits 3, say the PDF was skipped and offer Print > Save as PDF from the dashboard. Offer the PDF whenever there are findings, and always when the user asks for a report to share. The look is fixed by the template and its rules in [references/dashboard-design.md](references/dashboard-design.md).
 
 ### 5. Narrate
 Present, in this order: the total from the script; the top findings by savings with confidence; check errors (these areas were not scanned, so totals may be understated); then anything unusual. Keep it short; the dashboard has the detail. If the script reports that the scanner's total differs from the sum of findings, say so.

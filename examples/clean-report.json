@@ -1,0 +1,18 @@
+{
+  "accounts": [
+    "111122223333"
+  ],
+  "regions": [
+    "us-east-1",
+    "eu-west-1",
+    "ap-south-1"
+  ],
+  "pricing_sources": {
+    "us-east-1": "live-price-list-api",
+    "eu-west-1": "live-price-list-api",
+    "ap-south-1": "live-price-list-api"
+  },
+  "total_estimated_monthly_savings_usd": 0.0,
+  "findings": [],
+  "errors": []
+}

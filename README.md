@@ -1,2 +1,57 @@
 # aws-waste-hunter-skill
-Claude skill that runs aws-waste-hunter and builds an interactive AWS savings report and dashboard (by Helyx IT)
+
+An agent skill that runs the read-only [`aws-waste-hunter`](https://github.com/Priteshkal/aws-waste-hunter) scanner on your AWS account and turns the result into a dashboard and a detailed PDF report. Built by [Helyx IT](https://helyxit.com).
+
+- **Read-only.** The scan only calls Describe, List and Get APIs. The skill never runs a fix; it shows the risk and leaves the change to you.
+- **No invented numbers.** Every dollar figure, including the headline, is computed by a script from the scan JSON, never written by the model.
+- **Safe with hostile data.** Resource names, tags and error text are treated as untrusted. Everything is HTML-escaped and the output files carry a strict Content-Security-Policy and make no network requests.
+- **Honest about gaps.** If a check could not run, the headline says the total may be understated.
+
+## What you get
+
+**Dashboard.** One offline HTML file, light and dark, mobile friendly.
+
+![Dashboard, light](docs/screenshots/dashboard-light.png)
+
+<details><summary>Dark theme</summary>
+
+![Dashboard, dark](docs/screenshots/dashboard-dark.png)
+
+</details>
+
+The headline adapts to the result:
+
+| Clean account | Scan incomplete |
+|---|---|
+| ![No waste found](docs/screenshots/dashboard-clean.png) | ![Scan incomplete](docs/screenshots/dashboard-incomplete.png) |
+
+**PDF report.** A4, about 7 pages for a large account: headline and totals, the five best places to start, every finding grouped by check with what it is, the risk before you act and the suggested next step, then how to read the estimates. [Open the example PDF](docs/example-report.pdf).
+
+| Cover and totals | Where to start | Findings by check |
+|---|---|---|
+| ![PDF page 1](docs/screenshots/pdf-page-1.png) | ![PDF page 2](docs/screenshots/pdf-page-2.png) | ![PDF page 3](docs/screenshots/pdf-page-3.png) |
+
+The example data in `examples/` is made up (three fictional accounts, every check, confidence level and error type) so the screenshots show every option.
+
+## Use it
+
+```bash
+npx skills add Priteshkal/aws-waste-hunter-skill
+```
+
+Then ask your agent: "find AWS waste in my account". To render a saved report yourself:
+
+```bash
+python skills/aws-waste-hunter/scripts/render_dashboard.py examples/full-report.json --html dashboard.html
+python skills/aws-waste-hunter/scripts/render_report.py examples/full-report.json --pdf report.pdf
+```
+
+Both scripts need only Python 3.9+. The PDF needs Chrome, Chromium, Edge or Brave installed; set `CHROME_PATH` to use another build. Use `--theme light` or `--theme dark` on the dashboard to force a theme.
+
+## Development
+
+```bash
+python -m pytest tests && python tests/validate_skill.py
+```
+
+To refresh the screenshots, render `examples/*.json` and capture them with headless Chrome at 1440px wide. See `PLAN.md` for the roadmap.

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en"{{THEME}}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,35 +9,41 @@
 <style>
 /* Design tokens. Every colour is a step on a fixed-hue scale (hue never changes inside a family):
    warm neutral 85, amber 75, green 155, red 28. Greys lean warm, never pure grey. */
-:root{
-  --n-0:oklch(0.995 0.003 85);--n-50:oklch(0.975 0.005 85);--n-100:oklch(0.95 0.007 85);
-  --n-200:oklch(0.91 0.009 85);--n-300:oklch(0.85 0.011 85);--n-600:oklch(0.5 0.013 85);
-  --n-700:oklch(0.42 0.013 85);--n-900:oklch(0.22 0.014 85);
-  --amber-100:oklch(0.95 0.06 75);--amber-300:oklch(0.86 0.13 75);--amber-500:oklch(0.78 0.15 75);--amber-800:oklch(0.45 0.1 75);
-  --green-100:oklch(0.95 0.045 155);--green-600:oklch(0.5 0.12 155);--green-800:oklch(0.38 0.09 155);
-  --red-100:oklch(0.95 0.035 28);--red-700:oklch(0.46 0.15 28);
+/* light-dark(): one declaration per token, no duplicated dark block. data-theme on <html> forces a theme. */
+:root{color-scheme:light dark;
+  --n-0:light-dark(oklch(0.995 0.003 85),oklch(0.235 0.012 85));
+  --n-50:light-dark(oklch(0.975 0.005 85),oklch(0.185 0.01 85));
+  --n-100:light-dark(oklch(0.95 0.007 85),oklch(0.27 0.012 85));
+  --n-200:light-dark(oklch(0.91 0.009 85),oklch(0.31 0.013 85));
+  --n-300:light-dark(oklch(0.85 0.011 85),oklch(0.38 0.014 85));
+  --n-600:light-dark(oklch(0.5 0.013 85),oklch(0.72 0.012 85));
+  --n-700:light-dark(oklch(0.42 0.013 85),oklch(0.8 0.01 85));
+  --n-900:light-dark(oklch(0.22 0.014 85),oklch(0.95 0.006 85));
+  --amber-100:light-dark(oklch(0.95 0.06 75),oklch(0.3 0.05 75));
+  --amber-300:light-dark(oklch(0.86 0.13 75),oklch(0.5 0.1 75));
+  --amber-500:oklch(0.78 0.15 75);
+  --amber-800:light-dark(oklch(0.45 0.1 75),oklch(0.86 0.12 75));
+  --green-100:light-dark(oklch(0.95 0.045 155),oklch(0.3 0.05 155));
+  --green-600:light-dark(oklch(0.5 0.12 155),oklch(0.76 0.14 155));
+  --green-800:light-dark(oklch(0.38 0.09 155),oklch(0.84 0.1 155));
+  --red-100:light-dark(oklch(0.95 0.035 28),oklch(0.3 0.06 28));
+  --red-700:light-dark(oklch(0.46 0.15 28),oklch(0.8 0.12 28));
+  --glow-1:light-dark(oklch(0.9 0.09 75 / .55),oklch(0.34 0.07 75 / .6));
+  --glow-2:light-dark(oklch(0.92 0.07 75 / .4),oklch(0.3 0.055 75 / .42));
+  --glow-3:light-dark(oklch(0.94 0.05 75 / .25),oklch(0.27 0.04 75 / .26));
+  --glow-4:light-dark(oklch(0.96 0.03 75 / .1),oklch(0.23 0.02 75 / .1));
+  --glow-5:light-dark(oklch(0.97 0.01 75 / 0),oklch(0.2 0.01 75 / 0));
   --bg:var(--n-50);--surface:var(--n-0);--ink:var(--n-900);--ink-2:var(--n-700);--ink-3:var(--n-600);
   --line:var(--n-200);--line-strong:var(--n-300);--track:var(--n-100);
-  --focus:var(--amber-800);--shadow-tint:85 25% 22%;
+  --focus:var(--amber-800);--shadow-tint:light-dark(oklch(0.3 0.03 85 / .09),oklch(0.05 0.01 85 / .35));
   --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--space-8:72px;
   --radius-s:8px;--radius-m:14px;--radius-pill:999px;
   --sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
   --container:1080px;
 }
+:root[data-theme="light"]{color-scheme:light}
 :root[data-theme="dark"]{color-scheme:dark}
-@media (prefers-color-scheme:dark){
-  :root{
-    --n-0:oklch(0.235 0.012 85);--n-50:oklch(0.185 0.01 85);--n-100:oklch(0.27 0.012 85);
-    --n-200:oklch(0.31 0.013 85);--n-300:oklch(0.38 0.014 85);--n-600:oklch(0.72 0.012 85);
-    --n-700:oklch(0.8 0.01 85);--n-900:oklch(0.95 0.006 85);
-    --amber-100:oklch(0.3 0.05 75);--amber-300:oklch(0.5 0.1 75);--amber-500:oklch(0.78 0.15 75);--amber-800:oklch(0.86 0.12 75);
-    --green-100:oklch(0.3 0.05 155);--green-600:oklch(0.76 0.14 155);--green-800:oklch(0.84 0.1 155);
-    --red-100:oklch(0.3 0.06 28);--red-700:oklch(0.8 0.12 28);
-    --shadow-tint:85 40% 4%;
-  }
-  .brand img{filter:invert(1)}
-}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;position:relative;overflow-x:clip;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--sans);font-variant-numeric:tabular-nums}
@@ -56,18 +62,12 @@ mark{background:linear-gradient(to top,transparent .08em,var(--amber-300) .08em 
 /* Header and hero: one left edge for everything */
 .top{padding-block:var(--space-5) 0}
 .brand{display:flex;align-items:center;gap:var(--space-3);font-weight:650;letter-spacing:-.01em}
-.brand img{display:block;height:28px;width:auto}
+.brand .icon{display:block;width:54px;height:28px;background:var(--ink);-webkit-mask:var(--icon) center/contain no-repeat;mask:var(--icon) center/contain no-repeat;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .brand span{white-space:nowrap}
 .hero{padding-block:var(--space-8) var(--space-7)}
 body::before{content:"";position:absolute;inset:0 0 auto;height:640px;z-index:-1;pointer-events:none;
-  background:radial-gradient(110% 90% at 8% 0%,
-    oklch(0.9 0.09 75 / .55) 0%,oklch(0.92 0.07 75 / .4) 22%,oklch(0.94 0.05 75 / .25) 45%,
-    oklch(0.96 0.03 75 / .1) 68%,oklch(0.97 0.01 75 / 0) 100%)}
-@media (prefers-color-scheme:dark){body::before{background:radial-gradient(110% 90% at 8% 0%,
-    oklch(0.34 0.07 75 / .6) 0%,oklch(0.3 0.055 75 / .42) 22%,oklch(0.27 0.04 75 / .26) 45%,
-    oklch(0.23 0.02 75 / .1) 68%,oklch(0.2 0.01 75 / 0) 100%)}}
-.hero h1{font-size:clamp(48px,9vw,96px);line-height:1;font-weight:700;letter-spacing:-.035em;margin-top:var(--space-3)}
-.hero h1 small{font-size:.32em;font-weight:500;letter-spacing:0;color:var(--ink-2);margin-left:.15em}
+  background:radial-gradient(110% 90% at 8% 0%,var(--glow-1) 0%,var(--glow-2) 22%,var(--glow-3) 45%,var(--glow-4) 68%,var(--glow-5) 100%)}
+.hero h1{font-size:clamp(40px,7.2vw,80px);line-height:1.04;font-weight:700;letter-spacing:-.035em;margin-top:var(--space-3);max-width:15ch}
 .lede{margin-top:var(--space-4);max-width:56ch;color:var(--ink-2);font-size:18px}
 .meta{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-5);margin-top:var(--space-5);color:var(--ink-3);font-size:14px;font-weight:500;padding:0;list-style:none}
 .meta b{color:var(--ink);font-weight:600}
@@ -78,7 +78,7 @@ section{padding-block:var(--space-6)}
 
 /* Cards */
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-m);
-  box-shadow:0 1px 2px hsl(var(--shadow-tint) / .06),0 8px 24px hsl(var(--shadow-tint) / .06)}
+  box-shadow:0 1px 2px var(--shadow-tint),0 8px 24px var(--shadow-tint)}
 .kpis{display:grid;gap:var(--space-4);grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 .kpi{padding:var(--space-5)}
 .kpi b{display:block;font-size:32px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
@@ -97,8 +97,10 @@ section{padding-block:var(--space-6)}
 /* Findings */
 .list{padding:0;overflow:hidden}
 table{width:100%;border-collapse:collapse}
-th{font-size:14px;font-weight:600;color:var(--ink-3);text-align:left;padding:var(--space-3) var(--space-5);border-bottom:1px solid var(--line);white-space:nowrap}
-td{padding:var(--space-4) var(--space-5);border-top:1px solid var(--line);vertical-align:top}
+td.res{width:38%;min-width:260px}
+td:first-child,th:first-child{padding-left:var(--space-5)}td:last-child,th:last-child{padding-right:var(--space-5)}
+th{font-size:14px;font-weight:600;color:var(--ink-3);text-align:left;padding:var(--space-3) var(--space-3);border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:var(--space-4) var(--space-3);border-top:1px solid var(--line);vertical-align:top}
 tbody tr:first-child td{border-top:0}
 th.r,td.r{text-align:right}
 td.nw{white-space:nowrap}
@@ -159,7 +161,7 @@ footer .wrap{display:flex;gap:var(--space-4);justify-content:space-between;flex-
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <div class="brand"><img src="{{ICON}}" alt="" width="54" height="28"><span>Helyx IT</span></div>
+  <div class="brand"><span class="icon" role="img" aria-label="Helyx IT icon" style="--icon:url({{ICON}})"></span><span>Helyx IT</span></div>
 </div></header>
 <main>
 <div class="wrap hero enter">

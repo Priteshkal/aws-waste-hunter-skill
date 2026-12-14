@@ -1,0 +1,31 @@
+{
+  "accounts": [
+    "111122223333"
+  ],
+  "regions": [
+    "us-east-1",
+    "ap-south-1",
+    "ca-central-1"
+  ],
+  "pricing_sources": {
+    "us-east-1": "live-price-list-api",
+    "ap-south-1": "live-price-list-api",
+    "ca-central-1": "live-price-list-api"
+  },
+  "total_estimated_monthly_savings_usd": 0.0,
+  "findings": [],
+  "errors": [
+    {
+      "check_id": "lb-idle",
+      "region": "ap-south-1",
+      "message": "AccessDenied: elasticloadbalancing:DescribeLoadBalancers",
+      "account_id": "777788889999"
+    },
+    {
+      "check_id": "nat-idle",
+      "region": "ca-central-1",
+      "message": "AccessDenied: cloudwatch:GetMetricData",
+      "account_id": "777788889999"
+    }
+  ]
+}

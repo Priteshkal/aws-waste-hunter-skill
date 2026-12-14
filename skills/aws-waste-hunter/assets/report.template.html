@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
+<title>AWS waste report | Helyx IT</title>
+<style>
+{{TOKENS}}
+@page{size:A4;margin:18mm 16mm 20mm;
+  @bottom-left{content:"AWS waste report · Helyx IT";font:500 9pt var(--sans);color:#6b6558}
+  @bottom-right{content:"Page " counter(page) " of " counter(pages);font:500 9pt var(--sans);color:#6b6558}}
+@page :first{margin-top:14mm}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:var(--surface);color:var(--ink);font:400 11pt/1.5 var(--sans);font-variant-numeric:tabular-nums}
+p,li,td,.notice{overflow-wrap:anywhere}
+h1,h2,h3,p{margin:0}
+a{color:inherit;text-decoration-color:var(--amber-500);text-underline-offset:2px}
+code,.mono{font-family:var(--mono);font-size:9.5pt;font-weight:450;font-variant-numeric:slashed-zero tabular-nums}
+.num{font-variant-numeric:slashed-zero tabular-nums}
+.eyebrow{font-size:9.5pt;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+mark{background:linear-gradient(to top,transparent .08em,var(--amber-300) .08em .36em,transparent .36em);color:inherit;padding:0 .22em;margin:0 -.22em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.brand{display:flex;align-items:center;gap:10px;font-weight:650}
+.brand .icon{display:block;width:54px;height:28px;background:var(--ink);-webkit-mask:var(--icon) center/contain no-repeat;mask:var(--icon) center/contain no-repeat}
+.cover{padding-top:10mm}
+.cover h1{font-size:34pt;line-height:1.05;font-weight:700;letter-spacing:-.03em;margin-top:10px;max-width:16ch}
+.lede{margin-top:12px;font-size:12.5pt;color:var(--ink-2);max-width:60ch}
+.meta{display:flex;flex-wrap:wrap;gap:6px 22px;margin:14px 0 0;padding:0;list-style:none;color:var(--ink-3);font-size:10pt;font-weight:500}
+.meta b{color:var(--ink);font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.kpi{padding:14px}
+.kpi b{display:block;font-size:19pt;line-height:1.1;font-weight:700;letter-spacing:-.02em}
+.kpi span{display:block;margin-top:5px;color:var(--ink-3);font-size:9.5pt;font-weight:500}
+.kpi.bad b{color:var(--red-700)}
+section{margin-top:22px}
+section.break{break-before:page;margin-top:0}
+section.start{break-before:page;margin-top:0;break-inside:avoid}
+h2{font-size:15pt;font-weight:650;letter-spacing:-.01em}
+h3{font-size:11.5pt;font-weight:650;margin-top:14px}
+.sub{color:var(--ink-3);font-size:10pt;font-weight:500;margin-top:3px}
+.head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.head p{color:var(--ink-3);font-size:9.5pt;font-weight:500}
+.bars{padding:14px 16px;display:grid;gap:11px;list-style:none;margin:0}
+.bar{display:grid;grid-template-columns:150px 1fr 90px;gap:12px;align-items:center}
+.bar .label{font-size:9.5pt}
+.bar .track{display:block;height:8px;background:var(--track);border-radius:99px;overflow:hidden}
+.bar .fill{display:block;height:100%;width:100%;background:var(--green-600);border-radius:99px;transform-origin:left;transform:scaleX(var(--w))}
+.bar .val{text-align:right;font-weight:650}
+.bar .val small{display:block;font-size:9pt;font-weight:500;color:var(--ink-3)}
+.na{color:var(--ink-3);font-weight:500}
+.start{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.start li{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;break-inside:avoid}
+.rank{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--amber-100);color:var(--amber-800);font-weight:700}
+.start .amt{float:right;font-weight:650}
+.start p{margin-top:3px;color:var(--ink-2);font-size:10pt}
+.risk{color:var(--ink-2);font-size:10pt;margin-top:4px}
+.risk b{color:var(--ink)}
+.group{margin-top:16px;break-inside:auto}
+.ghead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:5px}
+.ghead h3{margin:0}
+.ghead h3 code{margin-left:6px;color:var(--ink-3)}
+.gsum{font-weight:650;white-space:nowrap;font-size:10pt}
+.what{margin-top:6px;color:var(--ink-2);font-size:10pt}
+table{width:100%;border-collapse:collapse;margin-top:8px}
+th{font-size:9pt;font-weight:600;color:var(--ink-3);text-align:left;padding:5px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:7px 6px;border-top:1px solid var(--line);vertical-align:top;font-size:10pt}
+tbody tr:first-child td{border-top:0}
+tr{break-inside:avoid}
+th.r,td.r{text-align:right}
+td.nw{white-space:nowrap}
+.res{width:50%}
+.res code{font-weight:650;display:block}
+.res p{margin-top:2px;color:var(--ink-2);font-size:9.5pt}
+.res .rec{color:var(--ink)}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:9pt;font-weight:600;padding:1px 8px;border-radius:99px;background:var(--track);color:var(--ink-2);white-space:nowrap}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.chip.high{background:var(--green-100);color:var(--green-800)}
+.chip.medium{background:var(--amber-100);color:var(--amber-800)}
+.money{font-weight:650;white-space:nowrap}
+.empty{padding:36px 20px;text-align:center;color:var(--ink-2);border:1px solid var(--line);border-radius:12px;margin-top:10px}
+.empty b{display:block;color:var(--ink);font-size:14pt;margin-bottom:6px}
+.notice{padding:14px 16px;border-radius:12px;margin-top:10px}
+.notice.err{background:var(--red-100)}
+.notice.err ul{margin:0;padding-left:18px}
+.notice.err p{margin-top:8px;color:var(--ink-2)}
+.notice.neutral{border:1px solid var(--line)}
+#method p,section.break>p{margin-top:5px;color:var(--ink-2)}
+table.plain td,table.plain th{font-size:9.5pt}
+table.plain{width:60%}
+</style>
+</head>
+<body>
+<div class="cover">
+  <div class="brand"><span class="icon" role="img" aria-label="Helyx IT icon" style="--icon:url({{ICON}})"></span><span>Helyx IT</span></div>
+  <p class="eyebrow" style="margin-top:22px">AWS waste report</p>
+  <h1>{{HEAD}}</h1>
+  <p class="lede">{{LEDE}}</p>
+  <ul class="meta">{{META}}</ul>
+  <div class="kpis">{{KPIS}}</div>
+  {{CHECKS}}
+</div>
+{{START}}
+{{ERRORS}}
+{{FINDINGS}}
+<div id="method">{{METHOD}}</div>
+</body>
+</html>
