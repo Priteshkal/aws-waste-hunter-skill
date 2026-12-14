@@ -1,0 +1,11 @@
+{
+  "name": "aws-waste-hunter",
+  "version": "0.1.0",
+  "description": "Find AWS waste with the read-only aws-waste-hunter scanner and get a ranked report, a Helyx-branded dashboard and a detailed PDF. Never runs fixes.",
+  "author": { "name": "Helyx IT", "url": "https://helyxit.com" },
+  "homepage": "https://github.com/Priteshkal/aws-waste-hunter-skill",
+  "repository": "https://github.com/Priteshkal/aws-waste-hunter-skill",
+  "license": "Apache-2.0",
+  "keywords": ["aws", "finops", "cost-optimization", "waste", "read-only"],
+  "skills": "./skills/"
+}

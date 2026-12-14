@@ -33,13 +33,20 @@ The headline adapts to the result:
 
 The example data in `examples/` is made up (three fictional accounts, every check, confidence level and error type) so the screenshots show every option.
 
-## Use it
+## Install
 
-```bash
-npx skills add Priteshkal/aws-waste-hunter-skill
-```
+Pick your agent. All routes install the same skill.
 
-Then ask your agent: "find AWS waste in my account". To render a saved report yourself:
+| Agent | How |
+|---|---|
+| **Any agent that supports `SKILL.md`** (Claude Code, Codex, Cursor, Gemini CLI, Copilot, OpenCode and more) | `npx skills add Priteshkal/aws-waste-hunter-skill` |
+| **Claude Code plugin** | `/plugin marketplace add Priteshkal/aws-waste-hunter-skill` then `/plugin install aws-waste-hunter@helyx-it` |
+| **Codex, Copilot, Gemini CLI, Windsurf, Aider** (no skills support) | Open this repo, or copy `AGENTS.md` and `skills/aws-waste-hunter/` into your project. `AGENTS.md` points the agent at the skill. |
+| **Cursor rules** | Copy `.cursor/rules/aws-waste-hunter.mdc` and `skills/aws-waste-hunter/` into your project. |
+
+Then ask your agent: "find AWS waste in my account". It will ask which profile and regions to use, run the scanner (read-only), and render the dashboard and PDF.
+
+To render a saved report yourself:
 
 ```bash
 python skills/aws-waste-hunter/scripts/render_dashboard.py examples/full-report.json --html dashboard.html
