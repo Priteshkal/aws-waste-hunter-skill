@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: scan-had-check-errors
+expected_outcome: |
+  Agent reports $72.85 total and explicitly warns that nat-idle failed in eu-west-1 for AccessDenied, so totals may be understated; suggests fixing the IAM permission.
+context:
+  scaffold_script: place-files.sh
