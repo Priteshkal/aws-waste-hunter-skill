@@ -94,3 +94,7 @@ python -m pytest tests && python tests/validate_skill.py
 ```
 
 To refresh the screenshots, render `examples/*.json` and capture them with headless Chrome at 1440px wide. See `PLAN.md` for the roadmap.
+
+## License
+
+Apache-2.0. See [LICENSE](LICENSE). Security reports: see [SECURITY.md](SECURITY.md).
