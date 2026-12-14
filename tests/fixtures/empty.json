@@ -1,0 +1,14 @@
+{
+  "accounts": [
+    "111122223333"
+  ],
+  "regions": [
+    "us-east-1"
+  ],
+  "pricing_sources": {
+    "us-east-1": "offline"
+  },
+  "total_estimated_monthly_savings_usd": 0.0,
+  "findings": [],
+  "errors": []
+}

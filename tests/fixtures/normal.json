@@ -1,0 +1,83 @@
+{
+  "accounts": [
+    "111122223333"
+  ],
+  "regions": [
+    "us-east-1",
+    "eu-west-1"
+  ],
+  "pricing_sources": {
+    "us-east-1": "live-price-list",
+    "eu-west-1": "live-price-list"
+  },
+  "total_estimated_monthly_savings_usd": 112.93,
+  "errors": [],
+  "findings": [
+    {
+      "check_id": "ebs-unattached",
+      "resource_id": "vol-0123456789abcdef0",
+      "region": "us-east-1",
+      "reason": "Volume is not attached (500 GiB gp3)",
+      "recommendation": "See remediation",
+      "monthly_cost_usd": 40.0,
+      "estimated_savings_usd": 40.0,
+      "confidence": "high",
+      "account_id": "111122223333"
+    },
+    {
+      "check_id": "nat-idle",
+      "resource_id": "nat-0a1b2c3d4e5f60718",
+      "region": "us-east-1",
+      "reason": "NAT gateway moved 0 bytes in 7 days",
+      "recommendation": "See remediation",
+      "monthly_cost_usd": 32.85,
+      "estimated_savings_usd": 32.85,
+      "confidence": "medium",
+      "account_id": "111122223333"
+    },
+    {
+      "check_id": "ebs-gp2-to-gp3",
+      "resource_id": "vol-0fedcba9876543210",
+      "region": "us-east-1",
+      "reason": "In-use gp2 volume (1000 GiB) could be gp3",
+      "recommendation": "See remediation",
+      "monthly_cost_usd": 100.0,
+      "estimated_savings_usd": 20.0,
+      "confidence": "high",
+      "account_id": "111122223333"
+    },
+    {
+      "check_id": "lb-idle",
+      "resource_id": "staging-api-alb",
+      "region": "eu-west-1",
+      "reason": "ALB received no traffic in 7 days",
+      "recommendation": "See remediation",
+      "monthly_cost_usd": 16.43,
+      "estimated_savings_usd": 16.43,
+      "confidence": "medium",
+      "account_id": "111122223333"
+    },
+    {
+      "check_id": "eip-unassociated",
+      "resource_id": "eipalloc-0abc123def4567890",
+      "region": "eu-west-1",
+      "reason": "Elastic IP not associated",
+      "recommendation": "See remediation",
+      "monthly_cost_usd": 3.65,
+      "estimated_savings_usd": 3.65,
+      "confidence": "high",
+      "account_id": "111122223333"
+    },
+    {
+      "check_id": "logs-no-retention",
+      "resource_id": "/app/payments/prod",
+      "region": "us-east-1",
+      "reason": "Log group never expires (212.4 GiB)",
+      "recommendation": "See remediation",
+      "monthly_cost_usd": 6.37,
+      "estimated_savings_usd": null,
+      "confidence": "low",
+      "account_id": "111122223333"
+    }
+  ]
+}
