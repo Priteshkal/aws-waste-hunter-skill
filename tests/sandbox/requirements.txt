@@ -1,0 +1,5 @@
+# Test-only dependencies for the local fake AWS. Pinned; never installed with the skill itself.
+aws-waste-hunter==0.1.0
+moto[server]==5.2.7
+boto3==1.44.23
+freezegun==1.5.5
