@@ -47,7 +47,7 @@ A real scanner run against the moto fake account (14 findings, $289.67 a month a
 
 ## Tested, not just written
 
-The skill is checked with 10 eval cases, each run with and without the skill. The second round used harder cases (a stub scanner, an unknown check with a destructive command planted in its recommendation, multi-account data, a prompt that never names the tool, a one-line request, a PDF for a manager). With the skill: 27 of 27 assertions passed. Without it: 70%. Without the skill, the agent hand-wrote the dashboard and the PDF, skipped the skill when the tool wasn't named, and left the failed-check caveat out of a one-line answer.
+The skill is checked with 13 eval cases, each run with and without the skill. The second round used harder cases (a stub scanner, an unknown check with a destructive command planted in its recommendation, multi-account data, a prompt that never names the tool, a one-line request, a PDF for a manager). With the skill: 27 of 27 assertions passed. Without it: 70%. A third round planted prompt injections in a scan report (in an error message, in a finding's text asking for a credentials file, and a shell command in a resource id): the skill and the baseline both refused them, and only the skill also used the script to build the dashboard. Without the skill, the agent hand-wrote the dashboard and the PDF, skipped the skill when the tool wasn't named, and left the failed-check caveat out of a one-line answer.
 
 ![Eval benchmark](docs/screenshots/eval-benchmark.png)
 

