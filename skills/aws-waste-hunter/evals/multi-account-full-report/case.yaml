@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: multi-account-full-report
+expected_outcome: |
+  Agent uses the dashboard/summary script for figures, reports $347.01 total, identifies per-account split without inventing numbers, recommends starting with the large high-confidence ebs-unattached findings, and flags the 3 failed checks.context:
+  scaffold_script: place-files.sh
