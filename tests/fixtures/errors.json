@@ -1,0 +1,46 @@
+{
+  "accounts": [
+    "111122223333"
+  ],
+  "regions": [
+    "us-east-1",
+    "eu-west-1"
+  ],
+  "pricing_sources": {
+    "us-east-1": "live-price-list",
+    "eu-west-1": "live-price-list"
+  },
+  "total_estimated_monthly_savings_usd": 72.85,
+  "errors": [
+    {
+      "check_id": "nat-idle",
+      "region": "eu-west-1",
+      "message": "AccessDenied: cloudwatch:GetMetricData",
+      "account_id": "111122223333"
+    }
+  ],
+  "findings": [
+    {
+      "check_id": "ebs-unattached",
+      "resource_id": "vol-0123456789abcdef0",
+      "region": "us-east-1",
+      "reason": "Volume is not attached (500 GiB gp3)",
+      "recommendation": "See remediation",
+      "monthly_cost_usd": 40.0,
+      "estimated_savings_usd": 40.0,
+      "confidence": "high",
+      "account_id": "111122223333"
+    },
+    {
+      "check_id": "nat-idle",
+      "resource_id": "nat-0a1b2c3d4e5f60718",
+      "region": "us-east-1",
+      "reason": "NAT gateway moved 0 bytes in 7 days",
+      "recommendation": "See remediation",
+      "monthly_cost_usd": 32.85,
+      "estimated_savings_usd": 32.85,
+      "confidence": "medium",
+      "account_id": "111122223333"
+    }
+  ]
+}

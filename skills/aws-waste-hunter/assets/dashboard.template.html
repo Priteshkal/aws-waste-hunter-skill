@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
+<title>AWS waste report</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#14181f;--mute:#5b6572;--line:#e1e5ea;--acc:#0b5fd7;--hi:#1a7f4b;--hibg:#e4f5ec;--mid:#b26a00;--midbg:#fff1d9;--lo:#5b6572;--lobg:#eceff3;--warnbg:#fde8e8}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1318;--card:#171c23;--ink:#e8ecf1;--mute:#97a1ae;--line:#2a313b;--acc:#6aa5ff;--hi:#4cc38a;--hibg:#12301f;--mid:#f0a73a;--midbg:#3a2a0c;--lo:#97a1ae;--lobg:#222831;--warnbg:#3a1414}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:24px;margin:0}h2{font-size:17px;margin:32px 0 12px}
+.sub{color:var(--mute);margin:4px 0 20px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto}
+.warn{background:var(--warnbg);margin-top:12px}
+.kpi b{display:block;font-size:26px}.kpi span{color:var(--mute);font-size:13px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--lobg);color:var(--lo)}
+.tag.high{background:var(--hibg);color:var(--hi)}.tag.medium{background:var(--midbg);color:var(--mid)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-weight:600;border-top:0}
+a{color:var(--acc)}code{background:var(--lobg);padding:1px 5px;border-radius:4px;font-size:13px;word-break:break-all}
+</style>
+</head>
+<body>
+<main>
+<h1>AWS waste report</h1>
+<p class="sub">Estimates from list prices, not a quote. Pricing: {{PRICING}}</p>
+{{WARN}}
+<div class="grid">{{KPIS}}</div>
+{{ERRORS}}
+<h2>By check</h2>
+<div class="card"><table><thead><tr><th>Check</th><th>Findings</th><th>Savings/mo</th></tr></thead><tbody>{{CHECKS}}</tbody></table></div>
+<h2>Findings</h2>
+<div class="card"><table><thead><tr><th>Account</th><th>Region</th><th>Check</th><th>Resource</th><th>Reason</th><th>Cost/mo</th><th>Savings/mo</th><th>Confidence</th></tr></thead><tbody>{{ROWS}}</tbody></table></div>
+{{NOTE}}
+</main>
+</body>
+</html>
