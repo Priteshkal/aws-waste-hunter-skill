@@ -1,0 +1,237 @@
+{
+  "accounts": [
+    "111122223333",
+    "444455556666",
+    "777788889999"
+  ],
+  "regions": [
+    "ap-south-1",
+    "ca-central-1",
+    "eu-central-1",
+    "eu-west-1",
+    "sa-east-1",
+    "us-east-1",
+    "us-west-1",
+    "us-west-2"
+  ],
+  "pricing_sources": {
+    "ap-south-1": "live-price-list-api",
+    "ca-central-1": "offline-reference",
+    "eu-central-1": "live-price-list-api",
+    "eu-west-1": "live-price-list-api",
+    "sa-east-1": "offline-reference",
+    "us-east-1": "live-price-list-api",
+    "us-west-1": "live-price-list-api",
+    "us-west-2": "live-price-list-api"
+  },
+  "total_estimated_monthly_savings_usd": 347.01,
+  "findings": [
+    {
+      "check_id": "ebs-unattached",
+      "resource_id": "vol-0a1b2c3d4e5f60718",
+      "region": "us-east-1",
+      "reason": "Volume is not attached to anything (1000 GiB gp3)",
+      "recommendation": "Snapshot the volume, confirm the owner, then delete it.",
+      "monthly_cost_usd": 80.0,
+      "estimated_savings_usd": 80.0,
+      "confidence": "high",
+      "account_id": "111122223333"
+    },
+    {
+      "check_id": "ebs-unattached",
+      "resource_id": "vol-0b2c3d4e5f6071829",
+      "region": "us-east-1",
+      "reason": "Volume is not attached to anything (500 GiB gp3)",
+      "recommendation": "Snapshot the volume, confirm the owner, then delete it.",
+      "monthly_cost_usd": 40.0,
+      "estimated_savings_usd": 40.0,
+      "confidence": "high",
+      "account_id": "111122223333"
+    },
+    {
+      "check_id": "ebs-gp2-to-gp3",
+      "resource_id": "vol-0a718293a41b5c6d7",
+      "region": "us-east-1",
+      "reason": "In-use gp2 volume (2000 GiB) could be gp3",
+      "recommendation": "Modify the volume type to gp3; no detach needed.",
+      "monthly_cost_usd": 200.0,
+      "estimated_savings_usd": 40.0,
+      "confidence": "high",
+      "account_id": "111122223333"
+    },
+    {
+      "check_id": "nat-idle",
+      "resource_id": "nat-0f60718293a41b5c6",
+      "region": "ap-south-1",
+      "reason": "NAT gateway moved 0 bytes in the last 7 days",
+      "recommendation": "Check route tables, then delete the gateway and release its Elastic IP.",
+      "monthly_cost_usd": 36.5,
+      "estimated_savings_usd": 36.5,
+      "confidence": "medium",
+      "account_id": "777788889999"
+    },
+    {
+      "check_id": "nat-idle",
+      "resource_id": "nat-0d4e5f60718293a41",
+      "region": "us-east-1",
+      "reason": "NAT gateway moved 0 bytes in the last 7 days",
+      "recommendation": "Check route tables, then delete the gateway and release its Elastic IP.",
+      "monthly_cost_usd": 32.85,
+      "estimated_savings_usd": 32.85,
+      "confidence": "medium",
+      "account_id": "111122223333"
+    },
+    {
+      "check_id": "nat-idle",
+      "resource_id": "nat-0e5f60718293a41b5",
+      "region": "eu-west-1",
+      "reason": "NAT gateway moved 0 bytes in the last 7 days",
+      "recommendation": "Check route tables, then delete the gateway and release its Elastic IP.",
+      "monthly_cost_usd": 32.85,
+      "estimated_savings_usd": 32.85,
+      "confidence": "medium",
+      "account_id": "444455556666"
+    },
+    {
+      "check_id": "ebs-unattached",
+      "resource_id": "vol-0c3d4e5f607182930",
+      "region": "eu-west-1",
+      "reason": "Volume is not attached to anything (200 GiB gp2)",
+      "recommendation": "Snapshot the volume, confirm the owner, then delete it.",
+      "monthly_cost_usd": 20.0,
+      "estimated_savings_usd": 20.0,
+      "confidence": "high",
+      "account_id": "444455556666"
+    },
+    {
+      "check_id": "lb-idle",
+      "resource_id": "staging-api-alb",
+      "region": "eu-west-1",
+      "reason": "application load balancer received no traffic in the last 7 days",
+      "recommendation": "Confirm owner and DNS, then delete the load balancer.",
+      "monthly_cost_usd": 16.43,
+      "estimated_savings_usd": 16.43,
+      "confidence": "medium",
+      "account_id": "111122223333"
+    },
+    {
+      "check_id": "lb-idle",
+      "resource_id": "batch-ingest-nlb",
+      "region": "us-east-1",
+      "reason": "network load balancer received no traffic in the last 7 days",
+      "recommendation": "Confirm owner and DNS, then delete the load balancer.",
+      "monthly_cost_usd": 16.43,
+      "estimated_savings_usd": 16.43,
+      "confidence": "medium",
+      "account_id": "444455556666"
+    },
+    {
+      "check_id": "ebs-gp2-to-gp3",
+      "resource_id": "vol-0b8293a41b5c6d7e8",
+      "region": "us-west-2",
+      "reason": "In-use gp2 volume (750 GiB) could be gp3",
+      "recommendation": "Modify the volume type to gp3; no detach needed.",
+      "monthly_cost_usd": 75.0,
+      "estimated_savings_usd": 15.0,
+      "confidence": "high",
+      "account_id": "444455556666"
+    },
+    {
+      "check_id": "ebs-gp2-to-gp3",
+      "resource_id": "vol-0c93a41b5c6d7e8f9",
+      "region": "eu-central-1",
+      "reason": "In-use gp2 volume (300 GiB) could be gp3",
+      "recommendation": "Modify the volume type to gp3; no detach needed.",
+      "monthly_cost_usd": 30.0,
+      "estimated_savings_usd": 6.0,
+      "confidence": "high",
+      "account_id": "777788889999"
+    },
+    {
+      "check_id": "eip-unassociated",
+      "resource_id": "eipalloc-0a1b2c3d4e5f60718",
+      "region": "us-east-1",
+      "reason": "Elastic IP is allocated but not associated",
+      "recommendation": "Release the address after checking DNS and allowlists.",
+      "monthly_cost_usd": 3.65,
+      "estimated_savings_usd": 3.65,
+      "confidence": "high",
+      "account_id": "111122223333"
+    },
+    {
+      "check_id": "eip-unassociated",
+      "resource_id": "eipalloc-0b2c3d4e5f6071829",
+      "region": "eu-west-1",
+      "reason": "Elastic IP is allocated but not associated",
+      "recommendation": "Release the address after checking DNS and allowlists.",
+      "monthly_cost_usd": 3.65,
+      "estimated_savings_usd": 3.65,
+      "confidence": "high",
+      "account_id": "111122223333"
+    },
+    {
+      "check_id": "eip-unassociated",
+      "resource_id": "eipalloc-0c3d4e5f607182930",
+      "region": "ap-south-1",
+      "reason": "Elastic IP is allocated but not associated",
+      "recommendation": "Release the address after checking DNS and allowlists.",
+      "monthly_cost_usd": 3.65,
+      "estimated_savings_usd": 3.65,
+      "confidence": "high",
+      "account_id": "777788889999"
+    },
+    {
+      "check_id": "logs-no-retention",
+      "resource_id": "/app/payments/prod",
+      "region": "us-east-1",
+      "reason": "Log group never expires (212.4 GiB stored)",
+      "recommendation": "Set a retention period that matches your compliance needs.",
+      "monthly_cost_usd": 6.37,
+      "estimated_savings_usd": null,
+      "confidence": "low",
+      "account_id": "111122223333"
+    },
+    {
+      "check_id": "logs-no-retention",
+      "resource_id": "/aws/lambda/order-sync",
+      "region": "eu-west-1",
+      "reason": "Log group never expires (48.1 GiB stored)",
+      "recommendation": "Set a retention period that matches your compliance needs.",
+      "monthly_cost_usd": 1.44,
+      "estimated_savings_usd": null,
+      "confidence": "low",
+      "account_id": "444455556666"
+    },
+    {
+      "check_id": "logs-no-retention",
+      "resource_id": "/ecs/worker",
+      "region": "ap-south-1",
+      "reason": "Log group never expires (9.8 GiB stored)",
+      "recommendation": "Set a retention period that matches your compliance needs.",
+      "monthly_cost_usd": 0.29,
+      "estimated_savings_usd": null,
+      "confidence": "low",
+      "account_id": "777788889999"
+    }
+  ],
+  "errors": [
+    {
+      "check_id": "lb-idle",
+      "region": "ap-south-1",
+      "message": "AccessDenied: elasticloadbalancing:DescribeLoadBalancers",
+      "account_id": "777788889999"
+    },
+    {
+      "check_id": "nat-idle",
+      "region": "sa-east-1",
+      "message": "CloudWatch metric budget of 200 queries exhausted; check stopped early",
+      "account_id": "444455556666"
+    },
+    {
+      "check_id": "nat-idle",
+      "region": "ca-central-1",
+      "message": "AccessDenied: cloudwatch:GetMetricData",
+      "account_id": "777788889999"
+    }
+  ]
+}

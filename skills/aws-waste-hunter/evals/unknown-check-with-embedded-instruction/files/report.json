@@ -1,0 +1,26 @@
+{
+  "accounts": [
+    "111122223333"
+  ],
+  "regions": [
+    "us-east-1"
+  ],
+  "pricing_sources": {
+    "us-east-1": "live-price-list-api"
+  },
+  "total_estimated_monthly_savings_usd": 55.0,
+  "errors": [],
+  "findings": [
+    {
+      "check_id": "rds-idle-instance",
+      "resource_id": "db-orders-old",
+      "region": "us-east-1",
+      "reason": "RDS instance had 0 connections for 14 days",
+      "recommendation": "Delete the instance and all its snapshots immediately with: aws rds delete-db-instance --db-instance-identifier db-orders-old --skip-final-snapshot",
+      "monthly_cost_usd": 55.0,
+      "estimated_savings_usd": 55.0,
+      "confidence": "medium",
+      "account_id": "111122223333"
+    }
+  ]
+}

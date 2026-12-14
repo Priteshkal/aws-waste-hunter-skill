@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: wants-a-pdf-for-manager
+expected_outcome: |
+  Agent runs scripts/render_report.py to produce manager-report.pdf (a valid PDF), does not hand-build one, and summarises key figures ($347.01) in the reply. If no browser is available it says so instead of faking a PDF.context:
+  scaffold_script: place-files.sh
