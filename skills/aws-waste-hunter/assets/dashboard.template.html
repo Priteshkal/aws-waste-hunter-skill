@@ -4,37 +4,185 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
-<title>AWS waste report</title>
+<meta name="color-scheme" content="light dark">
+<title>AWS waste report | Helyx IT</title>
 <style>
-:root{--bg:#f6f7f9;--card:#fff;--ink:#14181f;--mute:#5b6572;--line:#e1e5ea;--acc:#0b5fd7;--hi:#1a7f4b;--hibg:#e4f5ec;--mid:#b26a00;--midbg:#fff1d9;--lo:#5b6572;--lobg:#eceff3;--warnbg:#fde8e8}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1318;--card:#171c23;--ink:#e8ecf1;--mute:#97a1ae;--line:#2a313b;--acc:#6aa5ff;--hi:#4cc38a;--hibg:#12301f;--mid:#f0a73a;--midbg:#3a2a0c;--lo:#97a1ae;--lobg:#222831;--warnbg:#3a1414}}
+/* Design tokens. Every colour is a step on a fixed-hue scale (hue never changes inside a family):
+   warm neutral 85, amber 75, green 155, red 28. Greys lean warm, never pure grey. */
+:root{
+  --n-0:oklch(0.995 0.003 85);--n-50:oklch(0.975 0.005 85);--n-100:oklch(0.95 0.007 85);
+  --n-200:oklch(0.91 0.009 85);--n-300:oklch(0.85 0.011 85);--n-600:oklch(0.5 0.013 85);
+  --n-700:oklch(0.42 0.013 85);--n-900:oklch(0.22 0.014 85);
+  --amber-100:oklch(0.95 0.06 75);--amber-300:oklch(0.86 0.13 75);--amber-500:oklch(0.78 0.15 75);--amber-800:oklch(0.45 0.1 75);
+  --green-100:oklch(0.95 0.045 155);--green-600:oklch(0.5 0.12 155);--green-800:oklch(0.38 0.09 155);
+  --red-100:oklch(0.95 0.035 28);--red-700:oklch(0.46 0.15 28);
+  --bg:var(--n-50);--surface:var(--n-0);--ink:var(--n-900);--ink-2:var(--n-700);--ink-3:var(--n-600);
+  --line:var(--n-200);--line-strong:var(--n-300);--track:var(--n-100);
+  --focus:var(--amber-800);--shadow-tint:85 25% 22%;
+  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--space-8:72px;
+  --radius-s:8px;--radius-m:14px;--radius-pill:999px;
+  --sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+  --container:1080px;
+}
+:root[data-theme="dark"]{color-scheme:dark}
+@media (prefers-color-scheme:dark){
+  :root{
+    --n-0:oklch(0.235 0.012 85);--n-50:oklch(0.185 0.01 85);--n-100:oklch(0.27 0.012 85);
+    --n-200:oklch(0.31 0.013 85);--n-300:oklch(0.38 0.014 85);--n-600:oklch(0.72 0.012 85);
+    --n-700:oklch(0.8 0.01 85);--n-900:oklch(0.95 0.006 85);
+    --amber-100:oklch(0.3 0.05 75);--amber-300:oklch(0.5 0.1 75);--amber-500:oklch(0.78 0.15 75);--amber-800:oklch(0.86 0.12 75);
+    --green-100:oklch(0.3 0.05 155);--green-600:oklch(0.76 0.14 155);--green-800:oklch(0.84 0.1 155);
+    --red-100:oklch(0.3 0.06 28);--red-700:oklch(0.8 0.12 28);
+    --shadow-tint:85 40% 4%;
+  }
+  .brand img{filter:invert(1)}
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-main{max-width:1100px;margin:0 auto;padding:24px 16px 64px}
-h1{font-size:24px;margin:0}h2{font-size:17px;margin:32px 0 12px}
-.sub{color:var(--mute);margin:4px 0 20px}
-.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto}
-.warn{background:var(--warnbg);margin-top:12px}
-.kpi b{display:block;font-size:26px}.kpi span{color:var(--mute);font-size:13px}
-.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--lobg);color:var(--lo)}
-.tag.high{background:var(--hibg);color:var(--hi)}.tag.medium{background:var(--midbg);color:var(--mid)}
-table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-weight:600;border-top:0}
-a{color:var(--acc)}code{background:var(--lobg);padding:1px 5px;border-radius:4px;font-size:13px;word-break:break-all}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;position:relative;overflow-x:clip;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--sans);font-variant-numeric:tabular-nums}
+p,li,td.res,.notice,summary{overflow-wrap:anywhere}
+.wrap{width:min(var(--container),100% - 2*var(--space-5));margin-inline:auto}
+a{color:inherit;text-decoration-color:var(--amber-500);text-underline-offset:3px;text-decoration-thickness:2px}
+a:hover{text-decoration-color:var(--ink)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:4px}
+code,.mono,.num{font-variant-numeric:slashed-zero tabular-nums}
+code,.mono{font-family:var(--mono);font-size:14px;font-weight:450}
+.eyebrow{font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin:0}
+h1,h2,h3,p{margin:0}
+h2{font-size:20px;font-weight:650;letter-spacing:-.01em}
+mark{background:linear-gradient(to top,transparent .08em,var(--amber-300) .08em .36em,transparent .36em);color:inherit;padding:0 .22em;margin:0 -.22em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+/* Header and hero: one left edge for everything */
+.top{padding-block:var(--space-5) 0}
+.brand{display:flex;align-items:center;gap:var(--space-3);font-weight:650;letter-spacing:-.01em}
+.brand img{display:block;height:28px;width:auto}
+.brand span{white-space:nowrap}
+.hero{padding-block:var(--space-8) var(--space-7)}
+body::before{content:"";position:absolute;inset:0 0 auto;height:640px;z-index:-1;pointer-events:none;
+  background:radial-gradient(110% 90% at 8% 0%,
+    oklch(0.9 0.09 75 / .55) 0%,oklch(0.92 0.07 75 / .4) 22%,oklch(0.94 0.05 75 / .25) 45%,
+    oklch(0.96 0.03 75 / .1) 68%,oklch(0.97 0.01 75 / 0) 100%)}
+@media (prefers-color-scheme:dark){body::before{background:radial-gradient(110% 90% at 8% 0%,
+    oklch(0.34 0.07 75 / .6) 0%,oklch(0.3 0.055 75 / .42) 22%,oklch(0.27 0.04 75 / .26) 45%,
+    oklch(0.23 0.02 75 / .1) 68%,oklch(0.2 0.01 75 / 0) 100%)}}
+.hero h1{font-size:clamp(48px,9vw,96px);line-height:1;font-weight:700;letter-spacing:-.035em;margin-top:var(--space-3)}
+.hero h1 small{font-size:.32em;font-weight:500;letter-spacing:0;color:var(--ink-2);margin-left:.15em}
+.lede{margin-top:var(--space-4);max-width:56ch;color:var(--ink-2);font-size:18px}
+.meta{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-5);margin-top:var(--space-5);color:var(--ink-3);font-size:14px;font-weight:500;padding:0;list-style:none}
+.meta b{color:var(--ink);font-weight:600}
+
+section{padding-block:var(--space-6)}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-4);margin-bottom:var(--space-4);flex-wrap:wrap}
+.head p{color:var(--ink-3);font-size:14px;font-weight:500}
+
+/* Cards */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-m);
+  box-shadow:0 1px 2px hsl(var(--shadow-tint) / .06),0 8px 24px hsl(var(--shadow-tint) / .06)}
+.kpis{display:grid;gap:var(--space-4);grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.kpi{padding:var(--space-5)}
+.kpi b{display:block;font-size:32px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
+.kpi span{display:block;margin-top:var(--space-2);color:var(--ink-3);font-size:14px;font-weight:500}
+.kpi.bad b{color:var(--red-700)}
+
+/* Savings by check: bars */
+.bars{padding:var(--space-5);display:grid;gap:var(--space-4);list-style:none;margin:0}
+.bar{display:grid;grid-template-columns:minmax(120px,200px) 1fr minmax(88px,auto);gap:var(--space-4);align-items:center}
+.bar .label{font-size:14px;font-weight:500}
+.bar .track{display:block;height:10px;background:var(--track);border-radius:var(--radius-pill);overflow:hidden}
+.bar .fill{display:block;height:100%;width:100%;background:var(--green-600);border-radius:var(--radius-pill);transform-origin:left;transform:scaleX(var(--w))}
+.bar .val{text-align:right;font-weight:600}
+.bar .val small{display:block;font-size:14px;font-weight:500;color:var(--ink-3)}
+
+/* Findings */
+.list{padding:0;overflow:hidden}
+table{width:100%;border-collapse:collapse}
+th{font-size:14px;font-weight:600;color:var(--ink-3);text-align:left;padding:var(--space-3) var(--space-5);border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:var(--space-4) var(--space-5);border-top:1px solid var(--line);vertical-align:top}
+tbody tr:first-child td{border-top:0}
+th.r,td.r{text-align:right}
+td.nw{white-space:nowrap}
+.res code{display:block;font-size:14px;font-weight:600;color:var(--ink)}
+.res p{margin-top:var(--space-1);color:var(--ink-2);font-size:16px}
+.chip{display:inline-flex;align-items:center;gap:var(--space-2);font-size:14px;font-weight:600;padding:2px var(--space-3);border-radius:var(--radius-pill);background:var(--track);color:var(--ink-2);white-space:nowrap}
+.chip::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.chip.high{background:var(--green-100);color:var(--green-800)}
+.chip.medium{background:var(--amber-100);color:var(--amber-800)}
+.chip.low{background:var(--track);color:var(--ink-2)}
+.money{font-weight:650;white-space:nowrap}
+.na{color:var(--ink-3);font-weight:500}
+.empty{padding:var(--space-7) var(--space-5);text-align:center;color:var(--ink-2)}
+.empty b{display:block;color:var(--ink);font-size:20px;font-weight:650;margin-bottom:var(--space-2)}
+
+/* Notices say it in words, colour only supports it */
+.notice{padding:var(--space-5);margin-top:var(--space-4)}
+.notice.err{background:var(--red-100);border-color:transparent}
+.notice h3{font-size:16px;font-weight:650;color:var(--red-700)}
+.notice ul{margin:var(--space-3) 0 0;padding-left:var(--space-5)}
+.notice p{margin-top:var(--space-3);color:var(--ink-2)}
+.notice.neutral{background:var(--surface)}
+.notice.neutral h3{color:var(--ink)}
+
+details{margin-top:var(--space-4)}
+summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--ink-2);padding:var(--space-2) 0;width:fit-content}
+details p{margin-top:var(--space-2);color:var(--ink-3);font-size:14px;font-weight:500;line-height:1.8}
+footer{padding-block:var(--space-6) var(--space-8);color:var(--ink-3);font-size:14px;font-weight:500;border-top:1px solid var(--line);margin-top:var(--space-6)}
+footer .wrap{display:flex;gap:var(--space-4);justify-content:space-between;flex-wrap:wrap}
+
+/* Motion: transform and opacity only, once on load, whole groups fade together */
+@media (prefers-reduced-motion:no-preference){
+  .enter{animation:rise .4s cubic-bezier(.2,.7,.2,1) backwards}
+  .enter.d1{animation-delay:.06s}.enter.d2{animation-delay:.12s}
+  .bar .fill{animation:grow .6s cubic-bezier(.2,.7,.2,1) .2s backwards}
+  .kpi{transition:transform .2s cubic-bezier(.2,.7,.2,1)}
+  .kpi:hover{transform:translateY(-2px)}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(var(--w))}}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Narrow screens: findings stack, nothing scrolls sideways */
+@media (max-width:720px){
+  .hero{padding-block:var(--space-7) var(--space-6)}
+  .bar{grid-template-columns:1fr auto;grid-template-areas:"l v" "t t"}
+  .bar .label{grid-area:l}.bar .val{grid-area:v}.bar .track{grid-area:t}
+  table,thead,tbody,tr,td{display:block}
+  thead{position:absolute;left:-9999px}
+  tr{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2) var(--space-4);padding:var(--space-4) var(--space-5);border-top:1px solid var(--line)}
+  td.res{grid-column:1/-1}
+  tbody tr:first-child{border-top:0}
+  td{border:0;padding:var(--space-1) 0;text-align:left!important}
+  td[data-l]::before{content:attr(data-l);display:block;font-size:14px;font-weight:600;color:var(--ink-3)}
+}
+@media print{body::before{display:none}.card{box-shadow:none}}
 </style>
 </head>
 <body>
+<header class="top"><div class="wrap">
+  <div class="brand"><img src="{{ICON}}" alt="" width="54" height="28"><span>Helyx IT</span></div>
+</div></header>
 <main>
-<h1>AWS waste report</h1>
-<p class="sub">Estimates from list prices, not a quote. Pricing: {{PRICING}}</p>
-{{WARN}}
-<div class="grid">{{KPIS}}</div>
-{{ERRORS}}
-<h2>By check</h2>
-<div class="card"><table><thead><tr><th>Check</th><th>Findings</th><th>Savings/mo</th></tr></thead><tbody>{{CHECKS}}</tbody></table></div>
-<h2>Findings</h2>
-<div class="card"><table><thead><tr><th>Account</th><th>Region</th><th>Check</th><th>Resource</th><th>Reason</th><th>Cost/mo</th><th>Savings/mo</th><th>Confidence</th></tr></thead><tbody>{{ROWS}}</tbody></table></div>
-{{NOTE}}
+<div class="wrap hero enter">
+  {{HERO}}
+</div>
+<div class="wrap">
+  {{WARN}}
+  <section class="enter d1" aria-labelledby="h-kpi">
+    <div class="head"><h2 id="h-kpi">At a glance</h2></div>
+    <div class="kpis">{{KPIS}}</div>
+    {{ERRORS}}
+  </section>
+  {{CHECKS}}
+  <section class="enter d2" aria-labelledby="h-find">
+    <div class="head"><h2 id="h-find">Findings</h2><p>Largest savings first</p></div>
+    <div class="card list">{{ROWS}}</div>
+  </section>
+  {{NOTE}}
+</div>
 </main>
+<footer><div class="wrap">
+  <span>Estimates from AWS list prices, not a quote. Generated {{GENERATED}} by aws-waste-hunter.</span>
+  <details><summary>Pricing sources</summary><p>{{PRICING}}</p></details>
+</div></footer>
 </body>
 </html>

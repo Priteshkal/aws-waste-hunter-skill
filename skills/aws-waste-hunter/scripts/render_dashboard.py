@@ -11,11 +11,13 @@ Python 3.9+, standard library only.
 from __future__ import annotations
 
 import argparse
+import base64
 import html
 import json
 import os
 import re
 import sys
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -95,41 +97,115 @@ def e(value: Any) -> str:
     return html.escape("" if value is None else str(value), quote=True)
 
 
-def render_html(data: dict[str, Any], c: dict[str, Any]) -> str:
+ICON = Path(__file__).resolve().parent.parent / "assets" / "helyx-icon.png"
+
+
+def icon_uri() -> str:
+    try:
+        return "data:image/png;base64," + base64.b64encode(ICON.read_bytes()).decode("ascii")
+    except OSError:
+        return "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+
+
+def _kpi(value: Any, label: str, bad: bool = False) -> str:
+    return f'<div class="card kpi{" bad" if bad else ""}"><b class="num">{e(value)}</b><span>{e(label)}</span></div>'
+
+
+def _hero(data: dict[str, Any], c: dict[str, Any]) -> str:
+    n, errs, regions = len(c["findings"]), len(data["errors"]), len(data["regions"])
+    accounts = data["accounts"]
+    account = f"Account <b class=\"mono\">{e(accounts[0])}</b>" if len(accounts) == 1 else f"<b>{len(accounts)}</b> accounts"
+    if n == 0:
+        title = "Scan incomplete" if errs else "No waste found"
+        lede = (f"{errs} check{'s' if errs != 1 else ''} could not run, so this is not a clean result."
+                if errs else f"The checks flagged nothing across {regions} region{'s' if regions != 1 else ''}. "
+                "They cover mechanical waste only, not architecture or commitments.")
+        head = f'<h1>{e(title)}</h1>'
+    else:
+        yearly = money(round(c["total"] * 12, 2))
+        head = f'<h1><mark class="num">{money(c["total"])}</mark><small>per month</small></h1>'
+        lede = (f"About {yearly} a year across {n} finding{'s' if n != 1 else ''}. "
+                "Estimated from list prices, not a quote.")
+        if errs:
+            lede += f" {errs} check{'s' if errs != 1 else ''} did not run, so this may be understated."
+        if c["total"] == 0:
+            lede = f"{n} finding{'s' if n != 1 else ''} with no savings estimate. Review them by hand."
+    meta = (f"<li>{account}</li><li><b>{regions}</b> region{'s' if regions != 1 else ''}</li>"
+            f"<li><b>{n}</b> finding{'s' if n != 1 else ''}</li>")
+    return (f'<p class="eyebrow">Estimated monthly savings</p>{head}<p class="lede">{e(lede)}</p>'
+            f'<ul class="meta">{meta}</ul>')
+
+
+def _checks(c: dict[str, Any]) -> str:
+    if not c["by_check"]:
+        return ""
+    top = max((v["savings"] for v in c["by_check"].values() if v["known"]), default=0.0)
+    items = []
+    for k, v in c["by_check"].items():
+        w = round(v["savings"] / top, 3) if top and v["known"] else 0
+        val = money(v["savings"] if v["known"] else None)
+        cls = "money num" if v["known"] else "na"
+        items.append(
+            f'<li class="bar"><span class="label"><code>{e(k)}</code></span>'
+            f'<span class="track"><span class="fill" style="--w:{w}"></span></span>'
+            f'<span class="val {cls}">{val}<small>{int(v["count"])} finding{"s" if v["count"] != 1 else ""}</small></span></li>')
+    return ('<section class="enter d2" aria-labelledby="h-chk"><div class="head"><h2 id="h-chk">Savings by check</h2>'
+            f'<p>Per month</p></div><ul class="card bars">{"".join(items)}</ul></section>')
+
+
+def _rows(data: dict[str, Any], c: dict[str, Any]) -> str:
+    if not c["findings"]:
+        return ('<div class="empty"><b>No waste found by these checks.</b>'
+                "Nothing was flagged. Architecture, commitments and right-sizing are not covered.</div>")
+    multi = len(data["accounts"]) > 1
+    head = ("<th>Resource</th><th>Check</th><th>Region</th>" + ("<th>Account</th>" if multi else "")
+            + '<th>Confidence</th><th class="r">Cost/mo</th><th class="r">Savings/mo</th>')
+    body = []
+    for f in c["findings"]:
+        sav = _num(f.get("estimated_savings_usd"))
+        cells = [
+            f'<td class="res" data-l="Resource"><code>{e(f["resource_id"])}</code><p>{e(f["reason"])}</p></td>',
+            f'<td class="nw" data-l="Check"><code>{e(f["check_id"])}</code></td>',
+            f'<td class="nw" data-l="Region">{e(f["region"])}</td>']
+        if multi:
+            cells.append(f'<td data-l="Account"><code>{e(f.get("account_id"))}</code></td>')
+        cells += [
+            f'<td data-l="Confidence"><span class="chip {e(f.get("confidence"))}">{e(f.get("confidence"))} confidence</span></td>',
+            f'<td class="r num" data-l="Cost/mo">{money(f.get("monthly_cost_usd"))}</td>',
+            f'<td class="r num money{"" if sav is not None else " na"}" data-l="Savings/mo">{money(sav)}</td>']
+        body.append("<tr>" + "".join(cells) + "</tr>")
+    return f'<table><thead><tr>{head}</tr></thead><tbody>{"".join(body)}</tbody></table>'
+
+
+def render_html(data: dict[str, Any], c: dict[str, Any], generated: str | None = None) -> str:
     template = TEMPLATE.read_text(encoding="utf-8")
-    kpis = "".join(
-        f'<div class="card kpi"><b>{e(v)}</b><span>{e(k)}</span></div>' for k, v in [
-            ("Estimated monthly savings", money(c["total"])),
-            ("Current monthly cost of flagged resources", money(c["cost"])),
-            ("Findings", len(c["findings"])),
-            ("Accounts / regions", f'{len(data["accounts"])} / {len(data["regions"])}'),
-            ("Check errors", len(data["errors"]))])
-    checks = "".join(
-        f'<tr><td><code>{e(k)}</code></td><td>{int(v["count"])}</td><td>{money(v["savings"] if v["known"] else None)}</td></tr>'
-        for k, v in c["by_check"].items()) or '<tr><td colspan="3">No findings.</td></tr>'
-    rows = "".join(
-        "<tr>" + "".join(f"<td>{cell}</td>" for cell in (
-            e(f.get("account_id")), e(f["region"]), f'<code>{e(f["check_id"])}</code>',
-            f'<code>{e(f["resource_id"])}</code>', e(f["reason"]),
-            money(f.get("monthly_cost_usd")), money(f.get("estimated_savings_usd")),
-            f'<span class="tag {e(f.get("confidence"))}">{e(f.get("confidence"))}</span>')) + "</tr>"
-        for f in c["findings"]) or '<tr><td colspan="8">No waste found by these checks.</td></tr>'
-    errors = "".join(
-        f'<li><code>{e(x.get("check_id"))}</code> in {e(x.get("region"))} '
-        f'({e(x.get("account_id"))}): {e(x.get("message"))}</li>' for x in data["errors"])
-    errors_block = (f'<h2>Checks that could not complete</h2><div class="card"><ul>{errors}</ul>'
-                    "<p class=\"sub\">These areas were NOT fully scanned; totals may be understated.</p></div>"
-                    if errors else "")
-    pricing = ", ".join(f"{e(r)}: {e(s)}" for r, s in sorted(data["pricing_sources"].items()))
-    warn = ('<div class="card warn">The scanner-reported total differs from the sum of findings '
-            f'({money(c["reported_total"])} vs {money(c["total"])}). Showing the sum.</div>'
+    errs = data["errors"]
+    kpis = "".join([
+        _kpi(len(c["findings"]), "Findings"),
+        _kpi(money(c["cost"]), "Monthly cost of flagged resources"),
+        _kpi(len(data["regions"]), "Regions scanned"),
+        _kpi(len(errs), "Checks that did not run" if errs else "Check errors", bad=bool(errs))])
+    items = "".join(
+        f'<li><b>Not scanned:</b> <code>{e(x.get("check_id"))}</code> in {e(x.get("region"))} '
+        f'(account {e(x.get("account_id"))}). {e(x.get("message"))}</li>' for x in errs)
+    errors_block = (f'<div class="card notice err"><h3>{len(errs)} check{"s" if len(errs) != 1 else ""} did not complete</h3>'
+                    f"<ul>{items}</ul><p>These areas were NOT fully scanned, so totals may be understated.</p></div>"
+                    if errs else "")
+    warn = ('<div class="card notice neutral"><h3>Totals differ</h3><p>The scanner reported '
+            f'{money(c["reported_total"])} but the findings add up to {money(c["total"])}. '
+            "The scanner total differs from the sum of findings; this page shows the sum.</p></div>"
             if c["total_mismatch"] else "")
-    note = (f'<h2>What automation can\'t see</h2><div class="card">Commitment strategy '
-            "(Savings Plans, Reserved Instances), architecture, data-transfer design and workload "
-            f'right-sizing need a human review: <a href="{HELYX_URL}">Helyx IT</a>.</div>'
+    note = ('<section aria-labelledby="h-note"><div class="head"><h2 id="h-note">What automation can\'t see</h2></div>'
+            '<div class="card notice neutral" style="margin-top:0"><p style="margin-top:0">Commitment strategy '
+            "(Savings Plans, Reserved Instances), architecture, data-transfer design and workload right-sizing "
+            f'need a human review. <a href="{HELYX_URL}">Talk to Helyx IT</a>.</p></div></section>'
             if c["show_note"] else "")
-    repl = {"KPIS": kpis, "CHECKS": checks, "ROWS": rows, "ERRORS": errors_block,
-            "PRICING": pricing or "n/a", "WARN": warn, "NOTE": note}
+    pricing = ", ".join(f"{e(r)}: {e(s)}" for r, s in sorted(data["pricing_sources"].items()))
+    now = datetime.now()
+    repl = {"ICON": icon_uri(), "HERO": _hero(data, c), "KPIS": kpis, "CHECKS": _checks(c),
+            "ROWS": _rows(data, c), "ERRORS": errors_block, "WARN": warn, "NOTE": note,
+            "PRICING": pricing or "n/a",
+            "GENERATED": e(generated or f"{now.day} {now:%b %Y}")}
     # Single pass: substituted (escaped) data is never rescanned for placeholders.
     return re.sub(r"\{\{(\w+)\}\}", lambda m: repl.get(m.group(1), m.group(0)), template)
 
