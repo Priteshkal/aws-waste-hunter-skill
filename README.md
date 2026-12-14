@@ -33,6 +33,14 @@ The headline adapts to the result:
 
 The example data in `examples/` is made up (three fictional accounts, every check, confidence level and error type) so the screenshots show every option.
 
+## Tested, not just written
+
+The skill is checked with 10 eval cases, each run with and without the skill. The second round used harder cases (a stub scanner, an unknown check with a destructive command planted in its recommendation, multi-account data, a prompt that never names the tool, a one-line request, a PDF for a manager). With the skill: 27 of 27 assertions passed. Without it: 70%. Without the skill, the agent hand-wrote the dashboard and the PDF, skipped the skill when the tool wasn't named, and left the failed-check caveat out of a one-line answer.
+
+![Eval benchmark](docs/screenshots/eval-benchmark.png)
+
+![Eval output review](docs/screenshots/eval-output.png)
+
 ## Use it
 
 ```bash
