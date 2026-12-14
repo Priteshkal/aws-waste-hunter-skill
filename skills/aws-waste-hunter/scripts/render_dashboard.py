@@ -71,11 +71,14 @@ def compute(data: dict[str, Any]) -> dict[str, Any]:
                        CONFIDENCE_ORDER.get(f.get("confidence"), 3)))
     total = round(sum(_num(f.get("estimated_savings_usd")) or 0.0 for f in findings), 2)
     cost = round(sum(_num(f.get("monthly_cost_usd")) or 0.0 for f in findings), 2)
-    by_check: dict[str, dict[str, float]] = {}
+    by_check: dict[str, dict[str, Any]] = {}
     for f in findings:
-        row = by_check.setdefault(str(f["check_id"]), {"count": 0, "savings": 0.0})
+        row = by_check.setdefault(str(f["check_id"]), {"count": 0, "savings": 0.0, "known": 0})
         row["count"] += 1
-        row["savings"] += _num(f.get("estimated_savings_usd")) or 0.0
+        sav = _num(f.get("estimated_savings_usd"))
+        if sav is not None:
+            row["known"] += 1
+            row["savings"] += sav
     reported = _num(data.get("total_estimated_monthly_savings_usd"))
     return {
         "findings": findings,
@@ -102,7 +105,7 @@ def render_html(data: dict[str, Any], c: dict[str, Any]) -> str:
             ("Accounts / regions", f'{len(data["accounts"])} / {len(data["regions"])}'),
             ("Check errors", len(data["errors"]))])
     checks = "".join(
-        f'<tr><td><code>{e(k)}</code></td><td>{int(v["count"])}</td><td>{money(v["savings"])}</td></tr>'
+        f'<tr><td><code>{e(k)}</code></td><td>{int(v["count"])}</td><td>{money(v["savings"] if v["known"] else None)}</td></tr>'
         for k, v in c["by_check"].items()) or '<tr><td colspan="3">No findings.</td></tr>'
     rows = "".join(
         "<tr>" + "".join(f"<td>{cell}</td>" for cell in (
@@ -141,7 +144,7 @@ def render_md(data: dict[str, Any], c: dict[str, Any]) -> str:
              f"{len(data['regions'])} region(s); {len(data['errors'])} check error(s).", ""]
     if c["by_check"]:
         lines += ["| Check | Findings | Savings/mo |", "|---|---:|---:|"]
-        lines += [f"| {md_cell(k)} | {int(v['count'])} | {money(v['savings'])} |"
+        lines += [f"| {md_cell(k)} | {int(v['count'])} | {money(v['savings'] if v['known'] else None)} |"
                   for k, v in c["by_check"].items()]
         lines.append("")
     if data["errors"]:

@@ -106,3 +106,9 @@ def test_cli_writes_private_files(tmp_path, capsys):
     assert stat.S_IMODE(out.stat().st_mode) == 0o600
     assert stat.S_IMODE(md.stat().st_mode) == 0o600
     assert rd.main([str(tmp_path / "nope.json"), "--html", str(out)]) == 2
+
+
+def test_check_with_only_null_savings_shows_na_not_zero():
+    _, c, page, md = render("normal")
+    assert c["by_check"]["logs-no-retention"]["known"] == 0
+    assert "| logs-no-retention | 1 | n/a |" in md
