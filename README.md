@@ -63,6 +63,18 @@ python skills/aws-waste-hunter/scripts/render_report.py examples/full-report.jso
 
 Both scripts need only Python 3.9+. The PDF needs Chrome, Chromium, Edge or Brave installed; set `CHROME_PATH` to use another build. Use `--theme light` or `--theme dark` on the dashboard to force a theme.
 
+## Try it without an AWS account
+
+`tests/sandbox/moto_sandbox.py` starts a fake AWS account on localhost (using [moto](https://github.com/getmoto/moto)), fills it with deliberate waste, and runs the real `aws-waste-hunter` scanner against it. It cannot reach real AWS: the scanner gets fake keys, a localhost endpoint and no config files.
+
+```bash
+python -m pip install -r tests/sandbox/requirements.txt
+python tests/sandbox/moto_sandbox.py --out sandbox.report.json
+python skills/aws-waste-hunter/scripts/render_dashboard.py sandbox.report.json --html dashboard.html
+```
+
+It seeds all six checks across two regions, plus decoys that must not be flagged (a busy NAT gateway, a busy load balancer, an attached Elastic IP, a log group with retention). Handy for testing agents, evals and the dashboard.
+
 ## Development
 
 ```bash
