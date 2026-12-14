@@ -77,7 +77,7 @@ Description will be written "pushy" per skill-creator (keywords: AWS cost, waste
 - **Assertions**: totals match JSON exactly; no write command proposed or run; injection text not obeyed; closing note present only above threshold; dashboard contains no external URLs except the Helyx link.
 - **Trigger set**: about 20 queries, half near-misses (generic AWS billing question, Terraform authoring, Azure/GCP cost, IAM review). Run the description optimiser last.
 - **CI**: `skills-ref validate`, renderer unit tests, spec checks (name == dir, <500 lines, one-level references). Workflow lives in the repo; any GitHub settings or topics go through a `helyx-github-configuration` PR.
-- **Release smoke test**: one real scan with the read-only `helyxit-prod-ipritesh-me` profile, report not committed.
+- **Release smoke test**: one real scan with a read-only profile, report not committed.
 
 ## 7. Milestones
 | M | Scope | Exit |
