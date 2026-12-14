@@ -33,6 +33,18 @@ The headline adapts to the result:
 
 The example data in `examples/` is made up (three fictional accounts, every check, confidence level and error type) so the screenshots show every option.
 
+### Generated from the local sandbox
+
+A real scanner run against the moto fake account (14 findings, $289.67 a month at offline list prices). [Open the PDF](docs/sandbox-report.pdf) or the data in `examples/sandbox-report.json`.
+
+| Light | Dark |
+|---|---|
+| ![Sandbox dashboard, light](docs/screenshots/sandbox-dashboard-light.png) | ![Sandbox dashboard, dark](docs/screenshots/sandbox-dashboard-dark.png) |
+
+| PDF cover | PDF findings |
+|---|---|
+| ![Sandbox PDF page 1](docs/screenshots/sandbox-pdf-page-1.png) | ![Sandbox PDF page 3](docs/screenshots/sandbox-pdf-page-3.png) |
+
 ## Tested, not just written
 
 The skill is checked with 10 eval cases, each run with and without the skill. The second round used harder cases (a stub scanner, an unknown check with a destructive command planted in its recommendation, multi-account data, a prompt that never names the tool, a one-line request, a PDF for a manager). With the skill: 27 of 27 assertions passed. Without it: 70%. Without the skill, the agent hand-wrote the dashboard and the PDF, skipped the skill when the tool wasn't named, and left the failed-check caveat out of a one-line answer.
